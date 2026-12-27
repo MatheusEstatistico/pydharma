@@ -1,0 +1,104 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydharma"
+version = "0.0.0"
+description = "Simulation-based residual diagnostics for generalized linear models in Python, validated against the R package DHARMa."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "YOUR_NAME" }]
+keywords = [
+  "DHARMa",
+  "generalized linear models",
+  "quantile residuals",
+  "regression diagnostics",
+  "statistics",
+]
+classifiers = [
+  "Development Status :: 1 - Planning",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+  "matplotlib>=3.9",
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scipy>=1.13",
+  "statsmodels>=0.14.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/MatheusEstatistico/pydharma"
+Issues = "https://github.com/MatheusEstatistico/pydharma/issues"
+Changelog = "https://github.com/MatheusEstatistico/pydharma/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.100",
+  "mypy>=1.15",
+  "pandas-stubs>=2.2",
+  "pre-commit>=4",
+  "pytest>=8",
+  "pytest-cov>=6",
+  "ruff>=0.15",
+  "scipy-stubs>=1.15",
+]
+docs = [
+  "myst-nb>=1.2",
+  "myst-parser>=5.1",
+  "pydata-sphinx-theme>=0.16",
+  "sphinx>=8",
+  "sphinx-copybutton>=0.5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydharma"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["B", "D", "E", "F", "I", "N", "NPY", "RUF", "UP", "W"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+# statsmodels ships no type information.
+module = ["statsmodels.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-config", "--strict-markers"]
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["pydharma"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
