@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use pydharma, please cite it as below, together with DHARMa and Dunn and Smyth (1996)."
+title: "pydharma: simulation-based residual diagnostics for generalized linear models in Python"
+type: software
+authors:
+  - family-names: "YOUR_FAMILY_NAME"
+    given-names: "YOUR_GIVEN_NAMES"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+license: MIT
+repository-code: "https://github.com/MatheusEstatistico/pydharma"
+keywords:
+  - residual diagnostics
+  - quantile residuals
+  - generalized linear models
+  - Python
+references:
+  - type: software
+    authors:
+      - family-names: Hartig
+        given-names: Florian
+    title: "DHARMa: Residual Diagnostics for Hierarchical (Multi-Level / Mixed) Regression Models"
+    version: 0.5.1
+    year: 2026
+    doi: 10.32614/CRAN.package.DHARMa
+  - type: article
+    authors:
+      - family-names: Dunn
+        given-names: Peter K.
+      - family-names: Smyth
+        given-names: Gordon K.
+    title: "Randomized quantile residuals"
+    journal: "Journal of Computational and Graphical Statistics"
+    volume: 5
+    issue: 3
+    start: 236
+    end: 244
+    year: 1996
+    doi: 10.1080/10618600.1996.10474708
